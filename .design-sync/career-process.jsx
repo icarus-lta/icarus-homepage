@@ -4,8 +4,7 @@ const React = window.React;
 const D = window.IcarusDS;
 const params = new URLSearchParams(location.search);
 const design = ['a', 'b', 'c'].includes(params.get('design')) ? params.get('design') : 'all';
-const roles = careerRoles.filter(role => ['airship-structural-design', 'airship-electrical-electronics'].includes(role.id));
-const role = roles.find(item => item.id === params.get('position')) ?? roles[0];
+const role = careerRoles.find(item => item.id === params.get('position')) ?? careerRoles[0];
 // CareerPage reads the same query, so even the short review URL opens the selected post.
 if (params.get('position') !== role.id) {
   params.set('position', role.id);
@@ -67,7 +66,7 @@ function ProcessReview() {
           {studies[language].map(item => <a key={item.id} href={href(item.id, role.id, language)} aria-current={design === item.id ? 'page' : undefined}><b>{item.id.toUpperCase()}</b>{item.label}</a>)}
         </nav>
         <select value={role.id} aria-label={ko ? '채용 직무 선택' : 'Choose a role'} onChange={event => { location.href = href(design, event.target.value, language); }}>
-          <option value={roles[0].id}>Mechanical</option><option value={roles[1].id}>Electronics</option>
+          {careerRoles.map(item => <option key={item.id} value={item.id}>{item[language].title}</option>)}
         </select>
       </div>
     </div>

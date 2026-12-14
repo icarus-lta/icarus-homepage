@@ -4,8 +4,7 @@ const React = window.React;
 const D = window.IcarusDS;
 const params = new URLSearchParams(location.search);
 const design = ['a', 'b', 'c'].includes(params.get('design')) ? params.get('design') : 'a';
-const roles = careerRoles.filter(role => ['airship-structural-design', 'airship-electrical-electronics'].includes(role.id));
-const role = roles.find(item => item.id === params.get('position')) ?? roles[0];
+const role = careerRoles.find(item => item.id === params.get('position')) ?? careerRoles[0];
 const designs = {
   ko: [{ id: 'a', label: '카드형' }, { id: 'b', label: '미션 강조형' }, { id: 'c', label: '문단 구분형' }],
   en: [{ id: 'a', label: 'Card' }, { id: 'b', label: 'Mission' }, { id: 'c', label: 'Paragraphs' }],
@@ -76,7 +75,7 @@ function IntroReview() {
           {designs[language].map(item => <a key={item.id} href={href(item.id, role.id, language)} aria-current={design === item.id ? 'page' : undefined}><b>{item.id.toUpperCase()}</b>{item.label}</a>)}
         </nav>
         <select value={role.id} aria-label={ko ? '채용 공고' : 'Job posting'} onChange={event => { location.href = href(design, event.target.value, language); }}>
-          <option value={roles[0].id}>Mechanical</option><option value={roles[1].id}>Electronics</option>
+          {careerRoles.map(item => <option key={item.id} value={item.id}>{item[language].title}</option>)}
         </select>
       </div>
     </div>

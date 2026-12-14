@@ -19,62 +19,15 @@ export interface CareerRoleContent {
   contact?: { heading: string; bullets: readonly string[]; name: string; email: string };
 }
 
-const mechanicalDesignRole: { id: string; ko: CareerRoleContent; en: CareerRoleContent } = {
-  id: 'airship-structural-design',
+const sharedCareerContent = {
   ko: {
-    title: '비행선 기체 설계 엔지니어 (Mechanical)',
     field: '신입·경력 · 정규직 · 전남광주통합특별시 북구',
     introductionHeading: '회사 소개',
     introductionMission: '성층권 비행선을 통한 인류의 새로운 인프라 레이어 구축',
-    introduction: '성층권에서 장기간 머무는 무인 비행선을 개발하는 ICARUS LTA의 기체 설계 엔지니어 채용',
     introductionParagraphs: [
       'ICARUS는 성층권에 통신망과 관측망을 비롯한 인프라를 구축하기 위해 인류 최초로 5년 이상 장기 체공하는 성층권 무인 비행선을 개발하고 있습니다.',
-      '비행선은 오랫동안 과거의 기술로 인식되며 다른 항공 시스템에 비해 기술적 혁신이 제한되어 왔습니다. 우리는 구조·추진·제어·운용 기술을 새롭게 설계해 비행선을 다시 첨단 항공 플랫폼으로 발전시키고자 합니다. 아직 정답이 정해지지 않은 비행선의 구조와 설계 기준을 세우고, 그 판단을 실제 하드웨어와 비행으로 검증하며 이 기술을 처음부터 함께 만들어갈 기체 설계 엔지니어를 찾습니다.'
     ],
     sections: [
-      {
-        id: 'responsibilities', heading: '주요 업무',
-        bullets: [
-          '비행선 기낭·추진·계류 시스템 및 지상운용장비의 기계·기구·구조 설계',
-          '시스템 요구조건에 따른 구조·배치 설계 및 상세화',
-          '중량·강성·제작성·정비성·시스템 통합을 고려한 설계 대안 비교 및 기술적 의사결정 주도',
-          '직접 설계한 부품·구조물의 조립·제작 및 실제 기체 적용',
-          '지상·비행시험 결과와 현장 문제를 반영한 설계 검증 및 반복 개선',
-        ],
-      },
-      {
-        id: 'requirements', heading: '지원 자격',
-        bullets: [
-          '학사 이상의 학력',
-          '3D CAD 툴을 활용한 기계·기구·구조 설계 역량',
-          '학내 연구·동아리·개인 프로젝트 등을 포함한 모빌리티 시스템 하드웨어 설계 경험',
-          '자신의 설계를 실제 하드웨어로 제작하고 검증하는 과정에 대한 관심',
-          '문제를 정의하고 설계 대안을 비교하며 해법을 찾는 문제 해결 태도',
-          '설계 의도와 기술적 판단의 근거를 논리적으로 설명하는 역량',
-          '해외여행에 결격사유가 없는 자',
-          '남성의 경우 병역필 또는 면제자',
-        ],
-      },
-      {
-        id: 'preferred', heading: '우대 사항',
-        bullets: [
-          '석사 이상의 학력',
-          '무인 항공기 구조·기구·추진 시스템 설계 경험',
-          '프로젝트 리딩 경험',
-          'SRR·PDR·CDR 등 기술 검토 참여 및 설계 문서 작성 경험',
-          '최적화 도구 활용 시스템 설계 경험',
-        ],
-      },
-      {
-        id: 'working', heading: '성장 기회 및 환경',
-        bullets: [
-          '새로운 항공 시스템의 요구조건·설계 기준 수립부터 상세 설계, 제작·조립, 지상·비행시험 및 개선까지 기체 개발 전 과정 참여',
-          '연차·직급에 관계없이 담당 서브시스템·컴포넌트 설계에 대한 Ownership',
-          '30여년 경력의 前 한국항공우주연구원(KARI) 박사급 전문가들과의 설계 리뷰 및 실무 피드백 기회 제공',
-          '구조·공력·추진·제어·전력 담당자와의 협업을 통한 항공기 시스템 설계 역량 확장',
-          '저고도 소형 비행선부터 성층권 플랫폼까지 기체 규모와 체공 성능을 높이는 개발 과정 참여',
-        ],
-      },
       {
         id: 'conditions', heading: '근무 조건',
         facts: [
@@ -96,59 +49,13 @@ const mechanicalDesignRole: { id: string; ko: CareerRoleContent; en: CareerRoleC
     ],
   },
   en: {
-    title: 'Airship Mechanical Design Engineer',
     field: 'Entry-level or experienced · Permanent · Buk-gu, Jeonnam-Gwangju Special Metropolitan City',
     introductionHeading: 'About ICARUS',
     introductionMission: 'Using stratospheric airships to build a new layer of infrastructure for humanity',
-    introduction: 'Join ICARUS LTA as an airship design engineer and help develop uncrewed airships for long-duration stratospheric flight',
     introductionParagraphs: [
       'ICARUS is developing what would be the world’s first uncrewed stratospheric airship capable of remaining aloft for at least five years. Our goal is to build infrastructure in the stratosphere, including communications and observation networks.',
-      'Long regarded as a technology of the past, airships have seen less innovation than other aircraft. We are rethinking their structures, propulsion, control, and operation to develop them as advanced aerial platforms. We are looking for a design engineer to help define new structural and design standards, test those decisions in hardware and flight, and build this technology from the ground up.',
     ],
     sections: [
-      {
-        id: 'responsibilities', heading: 'Responsibilities',
-        bullets: [
-          'Design mechanical systems and structures for the airship envelope, propulsion and mooring systems, and ground support equipment',
-          'Develop structural layouts and detailed designs based on system requirements',
-          'Evaluate design options and lead technical decisions around weight, stiffness, manufacturability, maintainability, and system integration',
-          'Fabricate and assemble the parts and structures you design, then integrate them into the aircraft',
-          'Validate and refine designs using ground and flight test results and issues found in the field',
-        ],
-      },
-      {
-        id: 'requirements', heading: 'Requirements',
-        bullets: [
-          'Bachelor’s degree or higher',
-          'Proficiency in mechanical and structural design using 3D CAD tools',
-          'Experience designing hardware for mobility systems through academic research, student clubs, or personal projects',
-          'Interest in building and testing the hardware you design',
-          'Ability to define problems, compare design options, and find solutions',
-          'Ability to explain your design intent and the reasoning behind technical decisions',
-          'Eligibility for international travel',
-          'For male applicants, completion of or exemption from mandatory military service',
-        ],
-      },
-      {
-        id: 'preferred', heading: 'Preferred qualifications',
-        bullets: [
-          'Master’s degree or higher',
-          'Experience designing structures, mechanisms, or propulsion systems for uncrewed aircraft',
-          'Experience leading a project',
-          'Experience participating in SRR, PDR, or CDR design reviews and preparing design documents',
-          'Experience using optimization tools in system design',
-        ],
-      },
-      {
-        id: 'working', heading: 'Growth opportunities',
-        bullets: [
-          'Work across the full airframe development process, from setting requirements and design standards to detailed design, fabrication, assembly, ground and flight testing, and refinement',
-          'Take ownership of the subsystems and components you design, regardless of tenure or title',
-          'Receive design reviews and hands-on feedback from former Korea Aerospace Research Institute (KARI) PhD-level experts with more than 30 years of experience',
-          'Expand your aircraft systems design skills by working with specialists in structures, aerodynamics, propulsion, control, and power',
-          'Help scale our aircraft and extend their endurance, from small low-altitude airships to stratospheric platforms',
-        ],
-      },
       {
         id: 'conditions', heading: 'Working conditions',
         facts: [
@@ -169,22 +76,17 @@ const mechanicalDesignRole: { id: string; ko: CareerRoleContent; en: CareerRoleC
       },
     ],
   },
-};
+} satisfies Record<'ko' | 'en', Partial<CareerRoleContent>>;
 
-/** Mechanical copy follows the user's supplied draft and disclosure preferences.
- * Electronics shares its introduction and hiring terms, with role-specific content
- * based on the user's scope and .design-sync/ELECTRONICS-JD-REFERENCES.md.
- * Flight control follows the supplied control-algorithm JD while sharing the
- * current employment terms and hiring stages of the other openings. */
 export const careerRoles: readonly { id: string; ko: CareerRoleContent; en: CareerRoleContent }[] = [
   {
     id: 'flight-control-sw',
     ko: {
-      ...mechanicalDesignRole.ko,
+      ...sharedCareerContent.ko,
       title: '비행선 제어 엔지니어',
       introduction: '비행선 동역학 모델링부터 제어 알고리즘 설계, 시뮬레이션 및 실기체 비행시험까지 주도할 ICARUS LTA의 비행선 제어 엔지니어 채용',
       introductionParagraphs: [
-        mechanicalDesignRole.ko.introductionParagraphs![0],
+        ...sharedCareerContent.ko.introductionParagraphs,
         'ICARUS LTA는 성층권을 인류의 새로운 인프라 공간으로 개척하는 것을 목표로 합니다. 통신망과 관측망을 비롯한 다양한 시스템을 성층권에 구축하고, 이를 위해 인류 최초로 5년, 10년 동안 한자리에 머무를 수 있는 무인 비행선을 개발하고 있습니다.',
         '성층권 비행선은 보유 에너지의 80%를 위치 유지에 사용합니다. 비행선이 강풍 환경에서 에너지를 최적화하며 잘 제어 될 수 있도록, 무인 비행선의 제어 알고리즘과 제어 SW를 개발합니다.'
       ],
@@ -229,15 +131,15 @@ export const careerRoles: readonly { id: string; ko: CareerRoleContent; en: Care
             '저고도 소형 비행선부터 성층권 플랫폼까지 실제 운용 데이터를 바탕으로 기체 규모와 체공 성능을 높이는 개발 과정 참여',
           ],
         },
-        ...(mechanicalDesignRole.ko.sections ?? []).filter(section => ['conditions', 'process'].includes(section.id)),
+        ...sharedCareerContent.ko.sections,
       ],
     },
     en: {
-      ...mechanicalDesignRole.en,
+      ...sharedCareerContent.en,
       title: 'Airship Control Engineer',
       introduction: 'Join ICARUS LTA to lead airship control development, from dynamics modeling and algorithm design to simulation and flight testing',
       introductionParagraphs: [
-        mechanicalDesignRole.en.introductionParagraphs![0],
+        ...sharedCareerContent.en.introductionParagraphs,
         'We aim to make the stratosphere a new home for infrastructure, from communications to observation networks. To do that, we are developing an uncrewed airship designed to hold position for five to ten years—a world first.',
         'Station-keeping can consume 80% of a stratospheric airship’s available energy. We develop control algorithms and software to keep the aircraft on station in strong winds while using energy efficiently.',
       ],
@@ -282,17 +184,20 @@ export const careerRoles: readonly { id: string; ko: CareerRoleContent; en: Care
             'Use real operational data to help scale our aircraft and extend their endurance, from small low-altitude airships to stratospheric platforms',
           ],
         },
-        ...(mechanicalDesignRole.en.sections ?? []).filter(section => ['conditions', 'process'].includes(section.id)),
+        ...sharedCareerContent.en.sections,
       ],
     },
   },
-  mechanicalDesignRole,
   {
     id: 'airship-electrical-electronics',
     ko: {
-      ...mechanicalDesignRole.ko,
+      ...sharedCareerContent.ko,
       title: '비행선 기체 설계 엔지니어 (Electronics)',
       introduction: 'FC·센서 통신, 임베디드 펌웨어, PCB 및 배터리·전원 시스템을 개발할 비행선 전기전자 엔지니어 채용',
+      introductionParagraphs: [
+        ...sharedCareerContent.ko.introductionParagraphs,
+        '비행선은 오랫동안 과거의 기술로 인식되며 다른 항공 시스템에 비해 기술적 혁신이 제한되어 왔습니다. 우리는 구조·추진·제어·운용 기술을 새롭게 설계해 비행선을 다시 첨단 항공 플랫폼으로 발전시키고자 합니다.',
+      ],
       sections: [
         {
           id: 'responsibilities', heading: '주요 업무',
@@ -325,13 +230,27 @@ export const careerRoles: readonly { id: string; ko: CareerRoleContent; en: Care
             '드론·모빌리티·로봇 시스템의 임베디드 시스템 개발 경험',
           ],
         },
-        ...(mechanicalDesignRole.ko.sections ?? []).filter(section => ['working', 'conditions', 'process'].includes(section.id)),
+        {
+          id: 'working', heading: '성장 기회 및 환경',
+          bullets: [
+            '새로운 항공 시스템의 요구조건·설계 기준 수립부터 상세 설계, 제작·조립, 지상·비행시험 및 개선까지 기체 개발 전 과정 참여',
+            '연차·직급에 관계없이 담당 서브시스템·컴포넌트 설계에 대한 Ownership',
+            '30여년 경력의 前 한국항공우주연구원(KARI) 박사급 전문가들과의 설계 리뷰 및 실무 피드백 기회 제공',
+            '구조·공력·추진·제어·전력 담당자와의 협업을 통한 항공기 시스템 설계 역량 확장',
+            '저고도 소형 비행선부터 성층권 플랫폼까지 기체 규모와 체공 성능을 높이는 개발 과정 참여',
+          ],
+        },
+        ...sharedCareerContent.ko.sections,
       ],
     },
     en: {
-      ...mechanicalDesignRole.en,
+      ...sharedCareerContent.en,
       title: 'Airship Electrical and Electronics Engineer',
       introduction: 'Join ICARUS LTA to develop flight-controller and sensor communications, embedded firmware, PCBs, batteries, and power systems',
+      introductionParagraphs: [
+        ...sharedCareerContent.en.introductionParagraphs,
+        'Long regarded as a technology of the past, airships have seen less innovation than other aircraft. We are rethinking their structures, propulsion, control, and operation to develop them as advanced aerial platforms.',
+      ],
       sections: [
         {
           id: 'responsibilities', heading: 'Responsibilities',
@@ -364,7 +283,17 @@ export const careerRoles: readonly { id: string; ko: CareerRoleContent; en: Care
             'Experience developing embedded systems for drones, mobility platforms, or robots',
           ],
         },
-        ...(mechanicalDesignRole.en.sections ?? []).filter(section => ['working', 'conditions', 'process'].includes(section.id)),
+        {
+          id: 'working', heading: 'Growth opportunities',
+          bullets: [
+            'Work across the full airframe development process, from setting requirements and design standards to detailed design, fabrication, assembly, ground and flight testing, and refinement',
+            'Take ownership of the subsystems and components you design, regardless of tenure or title',
+            'Receive design reviews and hands-on feedback from former Korea Aerospace Research Institute (KARI) PhD-level experts with more than 30 years of experience',
+            'Expand your aircraft systems design skills by working with specialists in structures, aerodynamics, propulsion, control, and power',
+            'Help scale our aircraft and extend their endurance, from small low-altitude airships to stratospheric platforms',
+          ],
+        },
+        ...sharedCareerContent.en.sections,
       ],
     },
   },
@@ -387,7 +316,7 @@ export const careerContent = {
     notice: '상세 채용 조건과 지원 방법은 추후 안내합니다.',
     metadata: {
       title: '채용 — ICARUS LTA',
-      description: 'ICARUS의 비행선 제어, 기체 설계, 전기전자 엔지니어 직무를 확인하세요.',
+      description: 'ICARUS의 비행선 제어 및 전기전자 엔지니어 직무를 확인하세요.',
     },
   },
   en: {
@@ -406,7 +335,7 @@ export const careerContent = {
     notice: 'Hiring requirements and application details will be announced later.',
     metadata: {
       title: 'Careers — ICARUS LTA',
-      description: 'Explore airship control, airframe design, and electrical engineering roles at ICARUS.',
+      description: 'Explore airship control and electrical engineering roles at ICARUS.',
     },
   },
 } as const;

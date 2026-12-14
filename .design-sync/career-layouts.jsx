@@ -4,8 +4,7 @@ const React = window.React;
 const D = window.IcarusDS;
 const query = new URLSearchParams(location.search);
 const design = ['a', 'b', 'c'].includes(query.get('design')) ? query.get('design') : 'a';
-const roles = careerRoles.filter(role => ['airship-structural-design', 'airship-electrical-electronics'].includes(role.id));
-const selectedRole = roles.find(role => role.id === query.get('position')) ?? roles[0];
+const selectedRole = careerRoles.find(role => role.id === query.get('position')) ?? careerRoles[0];
 const variants = {
   ko: [
     { id: 'a', name: '섹션 카드', note: '주요 업무부터 채용 절차까지, 각 내용을 하나의 상자로 묶어 차분하게 읽는 구성' },
@@ -91,7 +90,7 @@ function LayoutReview() {
         </nav>
         <div className="jd-review-actions">
           <select aria-label={ko ? '비교할 채용 공고' : 'Job posting'} value={selectedRole.id} onChange={event => { location.href = previewLink(design, event.target.value, language); }}>
-            <option value={roles[0].id}>Mechanical</option><option value={roles[1].id}>Electronics</option>
+            {careerRoles.map(item => <option key={item.id} value={item.id}>{item[language].title}</option>)}
           </select>
           <a className="jd-current" href={`/career/?position=${selectedRole.id}&lang=${language}`}>{ko ? '현재 적용본' : 'Current page'} <span aria-hidden="true">↗</span></a>
         </div>
