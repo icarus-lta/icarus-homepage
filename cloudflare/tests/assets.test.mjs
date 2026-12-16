@@ -6,6 +6,30 @@ import { createServer } from 'node:net';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+test('all pages link to the published tab and touch icons', () => {
+  const asset = name => readFileSync(new URL(`../public/${name}`, import.meta.url));
+  for (const page of ['index.html', 'about/index.html', 'news/index.html', 'career/index.html', 'career/apply/index.html', 'contact/index.html', '404.html']) {
+    const html = asset(page).toString();
+    assert.match(html, /rel="icon"[^>]*href="\/favicon\.ico"/, page);
+    assert.match(html, /rel="icon"[^>]*href="\/favicon\.png"/, page);
+    assert.match(html, /rel="apple-touch-icon"[^>]*href="\/apple-touch-icon\.png"/, page);
+  }
+  const ico = asset('favicon.ico');
+  assert.equal(ico.subarray(0, 6).toString('hex'), '000001000300');
+  const checkPng = (png, size) => {
+    assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+    assert.equal(png.readUInt32BE(16), size);
+    assert.equal(png.readUInt32BE(20), size);
+  };
+  for (const [i, size] of [16, 32, 48].entries()) {
+    const entry = 6 + 16 * i;
+    const offset = ico.readUInt32LE(entry + 12);
+    checkPng(ico.subarray(offset, offset + ico.readUInt32LE(entry + 8)), size);
+  }
+  checkPng(asset('favicon.png'), 96);
+  checkPng(asset('apple-touch-icon.png'), 180);
+});
+
 test('real Wrangler HTTP server serves production routes, private 404s, and exact MP4 ranges', { timeout: 45000 }, async () => {
   const directory = fileURLToPath(new URL('..', import.meta.url));
   const server = createServer(); server.listen(0, '127.0.0.1'); await once(server, 'listening');

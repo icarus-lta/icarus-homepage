@@ -1,0 +1,11 @@
+# GitHub Pages serves only the bare-domain redirect. The main site is built
+# separately for Cloudflare Pages. Leave the legacy HTMX site out of this build.
+exclude:
+  - index.html
+  - README.md
+  - partials
+  - static
+  - backend
+  - cloudflare
+  - design-system
+  - "*.sh"
