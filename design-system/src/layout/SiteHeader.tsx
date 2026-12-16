@@ -18,7 +18,7 @@ function BrandMark() {
     <svg
       aria-hidden="true"
       viewBox="80 140 1240 390"
-      className="h-auto min-w-0 w-20 md:w-28"
+      className="h-auto min-w-0 w-16 md:w-22"
       fill="currentColor"
       fillRule="evenodd"
       stroke="currentColor"
@@ -112,9 +112,10 @@ export function SiteHeader(props: SiteHeaderProps) {
               onHomeClick?.(event);
             }}
             aria-label={[brand, brandSuffix].filter(Boolean).join(' ')}
-            className="inline-flex min-w-0 items-center gap-2 md:gap-3 text-white font-bold uppercase no-underline"
+            className="inline-flex min-w-0 items-center gap-2 max-[22rem]:gap-1.5 min-[54rem]:gap-3 text-white font-bold uppercase no-underline"
           >
             <BrandMark />
+            <span aria-hidden="true" className="h-5 md:h-6 w-[2px] shrink-0 bg-white/45" />
             <span className="inline-flex shrink-0 items-baseline gap-1">
               <span className="-mr-[0.2em] text-xl max-[22rem]:text-base md:text-2xl leading-none tracking-[0.2em]">{brand}</span>
               {brandSuffix ? (
