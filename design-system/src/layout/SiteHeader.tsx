@@ -12,6 +12,32 @@ const POSITION = {
   static: 'relative',
 } as const;
 
+// The original ICARUS LTA feather, with a fine stroke for legibility at header sizes.
+function BrandMark() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="80 140 1240 390"
+      className="h-auto min-w-0 w-20 md:w-28"
+      fill="currentColor"
+      fillRule="evenodd"
+      stroke="currentColor"
+      strokeWidth="5"
+      strokeLinejoin="round"
+    >
+      <path d="M106 491 C200 431 330 422 507 403 C577 395 627 388 679 378 C877 341 1121 255 1293 252 C1136 261 881 352 682 392 C491 430 267 405 106 491 Z" />
+      <path d="M179 458 C284 417 344 397 400 348 C357 404 274 428 179 458 Z" />
+      <path d="M335 406 C379 386 437 353 468 323 C441 368 383 393 335 406 Z" />
+      <path d="M378 403 C438 383 508 333 551 291 C515 350 451 386 378 403 Z" />
+      <path d="M446 393 C536 357 548 292 658 269 C558 303 553 364 446 393 Z" />
+      <path d="M566 358 C651 259 869 166 1065 166 C1197 166 1295 206 1295 252 C1295 314 1084 408 874 444 C745 468 652 449 548 421 C654 435 712 466 873 437 C1067 404 1288 312 1288 252 C1288 212 1192 173 1065 173 C876 173 666 260 566 358 Z" />
+      <path d="M702 398 C831 416 928 410 1025 348 C939 415 836 438 702 398 Z" />
+      <path d="M390 431 C490 438 541 486 666 486 C728 486 799 468 874 440 C807 473 719 493 666 493 C537 493 489 447 390 431 Z" />
+      <path d="M249 438 C334 428 381 468 467 487 C536 503 591 504 671 490 C607 507 536 511 465 494 C380 474 326 432 249 438 Z" />
+    </svg>
+  );
+}
+
 export interface SiteHeaderProps {
   /** Wordmark text. */
   brand?: string;
@@ -86,17 +112,20 @@ export function SiteHeader(props: SiteHeaderProps) {
               onHomeClick?.(event);
             }}
             aria-label={[brand, brandSuffix].filter(Boolean).join(' ')}
-            className="inline-flex shrink-0 items-baseline gap-1 text-white font-bold uppercase no-underline"
+            className="inline-flex min-w-0 items-center gap-2 md:gap-3 text-white font-bold uppercase no-underline"
           >
-            <span className="-mr-[0.2em] text-xl md:text-2xl leading-none tracking-[0.2em]">{brand}</span>
-            {brandSuffix ? (
-              <span className="translate-y-px text-[9px] md:text-[10px] font-medium leading-none tracking-[0.03em]">
-                {brandSuffix}
-              </span>
-            ) : null}
+            <BrandMark />
+            <span className="inline-flex shrink-0 items-baseline gap-1">
+              <span className="-mr-[0.2em] text-xl max-[22rem]:text-base md:text-2xl leading-none tracking-[0.2em]">{brand}</span>
+              {brandSuffix ? (
+                <span className="translate-y-px text-[9px] md:text-[10px] font-medium leading-none tracking-[0.03em]">
+                  {brandSuffix}
+                </span>
+              ) : null}
+            </span>
           </a>
-          <div className="flex items-center gap-3 lg:gap-8">
-            <nav aria-label={copy.label} className="hidden md:flex items-center gap-5 lg:gap-8">
+          <div className="flex shrink-0 items-center gap-3 lg:gap-8">
+            <nav aria-label={copy.label} className="hidden md:flex items-center gap-3 min-[54rem]:gap-5 lg:gap-8">
               {links.map((link) => (
                 <a
                   key={link.label}
