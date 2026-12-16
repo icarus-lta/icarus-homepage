@@ -10,9 +10,20 @@ Turnstile widget, and Resend delivery. The existing Worker remains active for it
 hourly cleanup job and as a separate preview.
 
 `www.icarus-airship.com` is active as a custom domain on the Pages project.
-Gabia's `www` CNAME points to `icarus-site-1iq.pages.dev`; its nameservers and
-mail records remain in place. HTTPS and the production pages/API were verified
-on 2026-10-01. The apex domain redirects to the production `www` address.
+Gabia's `www` CNAME points to `icarus-site-1iq.pages.dev`. Keep the nameservers
+and mail records in place.
+
+GitHub Pages serves only the apex `icarus-airship.com` via the four GitHub
+Pages A records. Keep the repository's `CNAME` file set to that bare domain.
+Each provider manages TLS for its own host. Setting the GitHub Pages custom
+domain back to `www` would ask GitHub to validate a host served by Cloudflare.
+
+GitHub Pages builds the redirects in `apex/` and `_layouts/apex.html` from
+`main`. The browser opens HTTPS on `www`, preserving the path, query and
+fragment. With JavaScript off, the refresh tag points to the corresponding
+page without the query or fragment. To check renewal, open both HTTPS hosts
+and inspect `gh api repos/icarus-lta/icarus-homepage/pages --jq .https_certificate`.
+Checking the Cloudflare deployment alone does not verify the apex certificate.
 
 To publish a new version from Ubuntu/WSL after committing it to GitHub:
 
@@ -130,9 +141,12 @@ npm ci --prefix design-system && npm run build --prefix design-system && node .d
 ```
 
 The repository-root `index.html` and `partials/` are the legacy HTMX homepage.
-The legacy GitHub Pages configuration publishes that root from `main`; the
-production domain serves the React build through Cloudflare Pages. Current
-source code is available on both `main` and `dev`.
+`_config.yml` excludes these files from the GitHub Pages build.
+
+`design-system/scripts/icons.mjs` produces the tab icons and Apple touch icon
+during the frontend build. After a design change, copy the built
+`.design-sync/.cache/preview/favicon.ico` to the repository root and commit
+that copy so GitHub Pages and Cloudflare serve the same icon.
 
 ## Cloudflare 무료 플랜으로 운영
 
